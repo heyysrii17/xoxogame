@@ -1,10 +1,11 @@
-FROM python:3.9.10
+FROM python:3.9.10-slim
 
 WORKDIR /app
 
-COPY requirements.txt .
+RUN python -m pip install --no-cache-dir --upgrade pip==26.0.1
 
-RUN pip install --no-cache-dir -r requirements.txt
+COPY requirements.txt .
+RUN python -m pip install --no-cache-dir -r requirements.txt
 
 COPY . .
 
